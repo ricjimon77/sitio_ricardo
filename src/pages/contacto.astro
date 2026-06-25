@@ -1,0 +1,75 @@
+---
+import Layout from "@layouts/Layout.astro";
+import SectionTitle from "@components/SectionTitle.astro";
+import FAQAccordion from "@components/FAQAccordion.astro";
+import { site } from "@data/site";
+---
+
+<Layout title="Contacto | Ricardo Jiménez Monge">
+  <section class="section">
+    <div class="container contact-grid">
+      <div>
+        <SectionTitle
+          eyebrow="Contacto"
+          title="Agendá una consulta o preguntá por disponibilidad."
+          text="Podés escribir por WhatsApp para coordinar modalidad, horario y primera sesión."
+        />
+        <div class="contact-actions">
+          <a class="button" href={site.whatsapp} target="_blank" rel="noreferrer">Agendar por WhatsApp</a>
+          <a class="button button--secondary" href={`mailto:${site.email}`}>Enviar correo</a>
+        </div>
+      </div>
+      <aside class="contact-card">
+        <h2>Información</h2>
+        <p><strong>Modalidad:</strong> {site.modality}</p>
+        <p><strong>Sesión:</strong> {site.sessionPrice}</p>
+        <p><strong>Duración:</strong> {site.sessionDuration}</p>
+        <p><strong>Ubicación:</strong> {site.location}</p>
+      </aside>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="container">
+      <SectionTitle eyebrow="Antes de escribir" title="Preguntas frecuentes." />
+      <FAQAccordion />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: 28px;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .contact-card {
+    padding: 26px;
+    border: 1px solid rgba(15, 61, 76, 0.1);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+  }
+
+  .contact-card h2 {
+    margin-bottom: 16px;
+    color: var(--color-petrol);
+    font-size: 1.8rem;
+  }
+
+  .contact-card p + p {
+    margin-top: 10px;
+  }
+
+  @media (min-width: 820px) {
+    .contact-grid {
+      grid-template-columns: 1fr 0.62fr;
+      align-items: start;
+    }
+  }
+</style>

@@ -1,0 +1,157 @@
+---
+import { site } from "@data/site";
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Psicoterapia individual en Costa Rica</p>
+      <h1>Encontrá claridad para avanzar con seguridad.</h1>
+      <p class="lead">
+        Acompañamiento psicológico profundo para personas que buscan comprenderse, tomar decisiones y reencontrar
+        dirección en momentos de incertidumbre.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href={site.whatsapp} target="_blank" rel="noreferrer">Agendar consulta</a>
+        <a class="button button--secondary" href="#enfoque">Conocer el enfoque</a>
+      </div>
+    </div>
+
+    <div class="hero-panel" aria-label="Tarjeta interactiva de orientación">
+      <div class="photo-slot" aria-label="Espacio para fotografía profesional">
+        <div class="photo-placeholder">
+          <span>Foto profesional</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 0 88px;
+    background:
+      linear-gradient(100deg, rgba(247, 244, 239, 0.98) 0%, rgba(247, 244, 239, 0.98) 58%, rgba(15, 61, 76, 0.1) 58%, rgba(15, 61, 76, 0.18) 100%),
+      var(--color-ivory);
+  }
+
+  .hero::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 48%;
+    height: 42%;
+    background:
+      linear-gradient(90deg, rgba(15, 61, 76, 0.08) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(15, 61, 76, 0.08) 1px, transparent 1px);
+    background-size: 38px 38px;
+    content: "";
+    mask-image: linear-gradient(to left, black, transparent);
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 38px;
+    align-items: center;
+  }
+
+  .hero-copy {
+    max-width: 790px;
+  }
+
+  .hero-copy .lead {
+    max-width: 690px;
+    margin-top: 22px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .hero-panel {
+    position: relative;
+    padding: 16px;
+    border: 1px solid rgba(15, 61, 76, 0.12);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .photo-slot {
+    padding: 10px;
+    border: 1px solid rgba(15, 61, 76, 0.12);
+    border-radius: var(--radius-md);
+    background: linear-gradient(180deg, var(--color-sand), var(--color-ivory));
+  }
+
+  .photo-placeholder {
+    display: grid;
+    min-height: 320px;
+    place-items: end start;
+    padding: 18px;
+    border-radius: var(--radius-sm);
+    background:
+      linear-gradient(180deg, rgba(15, 61, 76, 0.08), rgba(15, 61, 76, 0.72)),
+      linear-gradient(135deg, var(--color-petrol), var(--color-petrol-2)),
+      var(--color-sand);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .photo-placeholder::before {
+    position: absolute;
+    inset: 22px auto auto 22px;
+    width: 112px;
+    height: 112px;
+    border: 1px solid rgba(220, 207, 184, 0.62);
+    border-radius: 50%;
+    content: "";
+  }
+
+  .photo-placeholder::after {
+    position: absolute;
+    inset: auto auto 0 24%;
+    width: 46%;
+    height: 72%;
+    border-radius: 999px 999px 0 0;
+    background:
+      linear-gradient(180deg, rgba(247, 244, 239, 0.5), rgba(220, 207, 184, 0.16)),
+      rgba(220, 207, 184, 0.2);
+    content: "";
+  }
+
+  .photo-placeholder span {
+    position: relative;
+    z-index: 1;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid rgba(247, 244, 239, 0.26);
+    border-radius: 999px;
+    background: var(--color-petrol);
+    color: var(--color-white);
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      align-items: center;
+    }
+
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+    }
+
+    .photo-placeholder {
+      min-height: 380px;
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import { site } from "@data/site";
+---
+
+<section class="cta-section">
+  <div class="container cta-inner">
+    <p class="eyebrow">Próximo paso</p>
+    <h2>Comprender lo que te ocurre puede ser el primer paso para cambiar tu vida.</h2>
+    <a class="button" href={site.whatsapp} target="_blank" rel="noreferrer">Agendar por WhatsApp</a>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    padding: 88px 0;
+    background: linear-gradient(135deg, var(--color-petrol), var(--color-petrol-2));
+    color: var(--color-white);
+  }
+
+  .cta-inner {
+    max-width: 900px;
+  }
+
+  .cta-inner h2 {
+    margin-bottom: 28px;
+  }
+</style>

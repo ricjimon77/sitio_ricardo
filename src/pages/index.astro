@@ -1,0 +1,188 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Hero from "@components/Hero.astro";
+import SectionTitle from "@components/SectionTitle.astro";
+import AudienceCards from "@components/AudienceCards.astro";
+import TherapyApproach from "@components/TherapyApproach.astro";
+import ServicesGrid from "@components/ServicesGrid.astro";
+import MiniQuiz from "@components/MiniQuiz.astro";
+import FAQAccordion from "@components/FAQAccordion.astro";
+import BlogPreview from "@components/BlogPreview.astro";
+import CTASection from "@components/CTASection.astro";
+
+const topics = [
+  "Crisis existencial",
+  "Ansiedad",
+  "Autoestima",
+  "Identidad personal",
+  "Propósito de vida",
+  "Relaciones y decisiones afectivas",
+  "Cambios laborales",
+  "Sentimiento de no pertenecer",
+  "Ataques de pánico",
+  "Duelos simbólicos o etapas de cambio"
+];
+
+const values = ["Seguridad", "Confianza", "Conocimiento", "Empatía", "Madurez", "Claridad"];
+---
+
+<Layout>
+  <Hero />
+
+  <section class="section section--white">
+    <div class="container">
+      <SectionTitle
+        eyebrow="Para quién es este espacio"
+        title="Un consultorio para quienes necesitan pensar su vida con mayor profundidad."
+        text="El proceso está pensado para momentos donde una pregunta personal, afectiva o profesional exige más que una respuesta rápida."
+      />
+      <AudienceCards />
+    </div>
+  </section>
+
+  <section class="section section--petrol" id="enfoque">
+    <div class="container">
+      <TherapyApproach />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionTitle
+        eyebrow="Temas que se trabajan"
+        title="Preguntas, síntomas y etapas que pueden encontrar un lugar en terapia."
+      />
+      <div class="topics-grid">
+        {topics.map((topic) => <span>{topic}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-band">
+    <div class="container about-grid">
+      <div>
+        <p class="eyebrow">Sobre Ricardo</p>
+        <h2>Experiencia clínica, escucha humana y lectura profunda del contexto personal.</h2>
+      </div>
+      <div>
+        <p class="lead">
+          Ricardo Jiménez Monge es psicólogo con más de 15 años de experiencia profesional, combinando experiencia
+          clínica, acompañamiento humano y conocimiento del mundo laboral y organizacional. Su estilo de trabajo es
+          personalizado, directo, empático y profundo, orientado a ayudar a las personas a comprender lo que viven y
+          tomar decisiones desde quienes realmente son.
+        </p>
+        <div class="values">
+          {values.map((value) => <span>{value}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container quiz-grid">
+      <SectionTitle
+        eyebrow="¿Qué estoy buscando?"
+        title="Un ejercicio breve para ubicar si este espacio puede responder a tu momento."
+        text="No reemplaza una consulta, pero puede ayudarte a nombrar lo que estás intentando ordenar."
+      />
+      <MiniQuiz />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionTitle
+        eyebrow="Servicios"
+        title="Terapia individual y servicios complementarios pensados desde una práctica seria."
+      />
+      <ServicesGrid />
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <SectionTitle
+        eyebrow="Psicología, cultura y significado"
+        title="Lecturas sobre crisis, ansiedad, cultura y vida contemporánea."
+      />
+      <BlogPreview />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq-grid">
+      <SectionTitle eyebrow="FAQ" title="Preguntas frecuentes antes de iniciar." />
+      <FAQAccordion />
+    </div>
+  </section>
+
+  <CTASection />
+</Layout>
+
+<style>
+  .topics-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  .topics-grid span {
+    padding: 16px 18px;
+    border: 1px solid rgba(15, 61, 76, 0.1);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    color: var(--color-petrol);
+    font-weight: 900;
+    box-shadow: 0 8px 22px rgba(15, 61, 76, 0.06);
+  }
+
+  .about-band {
+    background: linear-gradient(180deg, var(--color-white), var(--color-ivory));
+  }
+
+  .about-grid,
+  .quiz-grid,
+  .faq-grid {
+    display: grid;
+    gap: 34px;
+  }
+
+  .about-grid h2 {
+    color: var(--color-petrol);
+  }
+
+  .values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .values span {
+    padding: 0.55rem 0.75rem;
+    border: 1px solid rgba(15, 61, 76, 0.1);
+    border-radius: 999px;
+    background: var(--color-white);
+    color: var(--color-petrol);
+    font-size: 0.95rem;
+    font-weight: 900;
+  }
+
+  @media (min-width: 760px) {
+    .topics-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 920px) {
+    .topics-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .about-grid,
+    .quiz-grid,
+    .faq-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: start;
+    }
+  }
+</style>

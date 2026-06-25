@@ -1,0 +1,153 @@
+---
+import { navItems, site } from "@data/site";
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${site.name}, inicio`}>
+      <span class="brand-mark" aria-hidden="true">RJ</span>
+      <span>
+        <strong>{site.name}</strong>
+        <small>Psicología y sentido</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" data-menu-toggle>
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-menu" aria-label="Navegación principal" data-site-menu>
+      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a class="nav-cta" href={site.whatsapp} target="_blank" rel="noreferrer">Agendar</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    z-index: 50;
+    top: 0;
+    border-bottom: 1px solid rgba(15, 61, 76, 0.08);
+    background: rgba(255, 253, 248, 0.88);
+    backdrop-filter: blur(18px);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    gap: 20px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-petrol);
+  }
+
+  .brand-mark {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid rgba(15, 61, 76, 0.16);
+    border-radius: 50%;
+    background: var(--color-petrol);
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .brand strong,
+  .brand small {
+    display: block;
+  }
+
+  .brand strong {
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+
+  .brand small {
+    color: var(--color-slate);
+    font-size: 0.82rem;
+  }
+
+  .menu-toggle {
+    display: grid;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    place-content: center;
+    border: 1px solid rgba(15, 61, 76, 0.16);
+    border-radius: var(--radius-sm);
+    background: transparent;
+  }
+
+  .menu-toggle span {
+    width: 20px;
+    height: 2px;
+    background: var(--color-petrol);
+  }
+
+  .site-menu {
+    position: fixed;
+    inset: 76px 0 auto 0;
+    display: none;
+    padding: 24px var(--container);
+    border-bottom: 1px solid rgba(15, 61, 76, 0.1);
+    background: var(--color-white);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .site-menu[data-open] {
+    display: grid;
+    gap: 16px;
+  }
+
+  .site-menu a {
+    color: var(--color-petrol);
+    font-weight: 800;
+  }
+
+  .nav-cta {
+    width: max-content;
+    padding: 0.62rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-petrol);
+    color: var(--color-white) !important;
+  }
+
+  @media (min-width: 880px) {
+    .menu-toggle {
+      display: none;
+    }
+
+    .site-menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .site-menu a:not(.nav-cta) {
+      color: var(--color-slate);
+      font-size: 0.95rem;
+      transition: color 160ms ease;
+    }
+
+    .site-menu a:hover {
+      color: var(--color-petrol);
+    }
+  }
+</style>

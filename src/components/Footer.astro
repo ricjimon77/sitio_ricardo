@@ -1,0 +1,97 @@
+---
+import { navItems, site } from "@data/site";
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="footer-brand" href="/">{site.name}</a>
+      <p>Psicoterapia individual con mirada profunda, humana y orientada a la claridad personal.</p>
+    </div>
+    <div>
+      <h2>Servicios</h2>
+      <a href="/servicios">Terapia individual</a>
+      <a href="/servicios#complementarios">Charlas y talleres</a>
+      <a href="/servicios#complementarios">Acompañamiento laboral</a>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+      <a href={site.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>
+      <a href={site.instagram} target="_blank" rel="noreferrer">Instagram</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+    <div>
+      <h2>Navegación</h2>
+      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>Aviso de confidencialidad: la información compartida en consulta se trata con reserva profesional.</p>
+    <p>Este sitio no sustituye atención de emergencia.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 64px 0 28px;
+    background: var(--color-petrol-2);
+    color: var(--color-white);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 32px;
+  }
+
+  .footer-brand {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  .site-footer p,
+  .site-footer a {
+    color: rgba(255, 253, 248, 0.74);
+  }
+
+  .site-footer h2 {
+    margin-bottom: 12px;
+    color: var(--color-sand);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .site-footer a {
+    display: block;
+    margin: 8px 0;
+    transition: color 160ms ease;
+  }
+
+  .site-footer a:hover {
+    color: var(--color-white);
+  }
+
+  .footer-bottom {
+    display: grid;
+    gap: 8px;
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 253, 248, 0.14);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 780px) {
+    .footer-grid {
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    }
+
+    .footer-bottom {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+</style>

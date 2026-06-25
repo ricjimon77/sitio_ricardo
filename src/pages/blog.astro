@@ -1,0 +1,20 @@
+---
+import Layout from "@layouts/Layout.astro";
+import SectionTitle from "@components/SectionTitle.astro";
+import BlogPreview from "@components/BlogPreview.astro";
+import CTASection from "@components/CTASection.astro";
+---
+
+<Layout title="Blog | Psicología, cultura y significado">
+  <section class="section">
+    <div class="container">
+      <SectionTitle
+        eyebrow="Blog"
+        title="Psicología, cultura y significado."
+        text="Ensayos breves e ideas editoriales sobre crisis, ansiedad, identidad, trabajo, símbolos y vida contemporánea."
+      />
+      <BlogPreview />
+    </div>
+  </section>
+  <CTASection />
+</Layout>

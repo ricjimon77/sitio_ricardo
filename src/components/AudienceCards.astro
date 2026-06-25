@@ -1,0 +1,65 @@
+---
+const audiences = [
+  {
+    title: "Jóvenes de 15 a 22 años",
+    text: "Identidad, ansiedad, futuro, vocación, pertenencia y la presión de decidir antes de comprenderse."
+  },
+  {
+    title: "Adultos de 35 a 45 años",
+    text: "Crisis vital, cambios profesionales, agotamiento, propósito, vínculos y decisiones que reordenan la vida."
+  },
+  {
+    title: "Personas en búsqueda de sentido",
+    text: "Vacío, dudas, pérdida de rumbo, necesidad de claridad y deseo de recuperar una relación más honesta consigo mismas."
+  }
+];
+---
+
+<div class="grid grid--3 audience-grid">
+  {
+    audiences.map((audience) => (
+      <article class="audience-card">
+        <span aria-hidden="true"></span>
+        <h3>{audience.title}</h3>
+        <p>{audience.text}</p>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .audience-card {
+    min-height: 250px;
+    padding: 26px;
+    border: 1px solid rgba(15, 61, 76, 0.1);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .audience-card:hover {
+    border-color: rgba(31, 167, 161, 0.45);
+    transform: translateY(-5px);
+  }
+
+  .audience-card span {
+    display: block;
+    width: 42px;
+    height: 4px;
+    margin-bottom: 42px;
+    border-radius: 999px;
+    background: var(--color-sand);
+  }
+
+  .audience-card h3 {
+    color: var(--color-petrol);
+  }
+
+  .audience-card p {
+    margin-top: 14px;
+    color: var(--color-slate);
+  }
+</style>

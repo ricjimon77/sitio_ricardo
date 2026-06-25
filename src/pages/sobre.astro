@@ -1,0 +1,82 @@
+---
+import Layout from "@layouts/Layout.astro";
+import SectionTitle from "@components/SectionTitle.astro";
+import CTASection from "@components/CTASection.astro";
+---
+
+<Layout title="Sobre Ricardo Jiménez Monge | Psicólogo en Costa Rica">
+  <section class="section page-hero">
+    <div class="container page-grid">
+      <SectionTitle
+        eyebrow="Sobre Ricardo"
+        title="Una práctica psicológica sobria, profunda y humana."
+        text="El trabajo terapéutico parte de una escucha seria: entender la historia, los síntomas, las decisiones y las preguntas que organizan la vida de cada persona."
+      />
+      <div class="portrait-block" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="container text-page">
+      <p>
+        Ricardo Jiménez Monge es psicólogo con más de 15 años de experiencia profesional, combinando experiencia clínica,
+        acompañamiento humano y conocimiento del mundo laboral y organizacional.
+      </p>
+      <p>
+        Su estilo de trabajo es personalizado, directo, empático y profundo, orientado a ayudar a las personas a
+        comprender lo que viven y tomar decisiones desde quienes realmente son.
+      </p>
+      <p>
+        Su orientación psicoanalítica contemporánea propone un espacio para pensar más allá de las respuestas inmediatas,
+        atendiendo el sentido de los síntomas, los vínculos, la identidad y los cambios vitales.
+      </p>
+    </div>
+  </section>
+  <CTASection />
+</Layout>
+
+<style>
+  .page-grid {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .portrait-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    min-height: 320px;
+  }
+
+  .portrait-block span {
+    border-radius: var(--radius-md);
+    background: var(--color-petrol);
+  }
+
+  .portrait-block span:nth-child(2) {
+    background: var(--color-sand);
+  }
+
+  .portrait-block span:nth-child(3) {
+    grid-column: 1 / -1;
+    background: var(--color-petrol-2);
+  }
+
+  .text-page {
+    max-width: 820px;
+  }
+
+  .text-page p + p {
+    margin-top: 18px;
+  }
+
+  @media (min-width: 860px) {
+    .page-grid {
+      grid-template-columns: 1fr 0.8fr;
+    }
+  }
+</style>

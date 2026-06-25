@@ -1,0 +1,113 @@
+---
+import { site } from "@data/site";
+---
+
+<div class="services">
+  <article class="service-main">
+    <p class="eyebrow">Servicio principal</p>
+    <h3>Terapia individual</h3>
+    <dl>
+      <div>
+        <dt>Sesión</dt>
+        <dd>{site.sessionPrice}</dd>
+      </div>
+      <div>
+        <dt>Modalidad</dt>
+        <dd>{site.modality}</dd>
+      </div>
+      <div>
+        <dt>Duración sugerida</dt>
+        <dd>{site.sessionDuration}</dd>
+      </div>
+    </dl>
+    <a class="button" href={site.whatsapp} target="_blank" rel="noreferrer">Consultar disponibilidad</a>
+  </article>
+  <div class="service-future" id="complementarios">
+    {["Charlas", "Talleres", "Procesos grupales", "Acompañamiento psicológico en temas laborales"].map((item) => (
+      <article>
+        <h3>{item}</h3>
+        <p>Servicio complementario disponible para desarrollo futuro o según necesidad institucional.</p>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .services {
+    display: grid;
+    gap: 18px;
+  }
+
+  .service-main,
+  .service-future article {
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+  }
+
+  .service-main {
+    padding: 30px;
+    border: 1px solid rgba(15, 61, 76, 0.1);
+  }
+
+  .service-main h3 {
+    color: var(--color-petrol);
+    font-size: clamp(2rem, 7vw, 3.2rem);
+  }
+
+  dl {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(15, 61, 76, 0.09);
+  }
+
+  dt {
+    color: var(--color-muted);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--color-petrol);
+    font-weight: 900;
+    text-align: right;
+  }
+
+  .service-future {
+    display: grid;
+    gap: 18px;
+  }
+
+  .service-future article {
+    padding: 22px;
+    border: 1px solid rgba(15, 61, 76, 0.08);
+  }
+
+  .service-future h3 {
+    color: var(--color-petrol);
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+  }
+
+  .service-future p {
+    margin-top: 8px;
+    color: var(--color-slate);
+  }
+
+  @media (min-width: 860px) {
+    .services {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .service-future {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

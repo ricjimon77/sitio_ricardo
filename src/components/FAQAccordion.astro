@@ -1,0 +1,91 @@
+---
+const faqs = [
+  {
+    question: "¿Nunca he ido a terapia, puedo iniciar?",
+    answer:
+      "Sí. La primera sesión puede servir para ubicar qué te trae, qué necesitás y cómo podría organizarse el proceso."
+  },
+  {
+    question: "¿Cuánto dura una sesión?",
+    answer: "La duración sugerida es de 50 minutos."
+  },
+  {
+    question: "¿La terapia es solo para crisis graves?",
+    answer:
+      "No. También puede acompañar decisiones, preguntas de identidad, cambios vitales, ansiedad, autoestima y búsqueda de sentido."
+  },
+  {
+    question: "¿Qué pasa en la primera sesión?",
+    answer:
+      "Se conversa sobre tu situación actual, antecedentes relevantes y expectativas. No necesitás tener todo claro para empezar."
+  },
+  {
+    question: "¿El proceso es confidencial?",
+    answer:
+      "Sí. La información compartida se trata con reserva profesional, dentro de los marcos éticos y legales correspondientes."
+  },
+  {
+    question: "¿Cómo agendo?",
+    answer: "Podés escribir por WhatsApp para consultar disponibilidad y modalidad."
+  }
+];
+---
+
+<div class="faq" data-faq>
+  {
+    faqs.map((faq, index) => (
+      <article class="faq-item">
+        <button type="button" aria-expanded={index === 0 ? "true" : "false"} data-faq-button>
+          <span>{faq.question}</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="faq-panel" data-faq-panel hidden={index !== 0}>
+          <p>{faq.answer}</p>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<script>
+  import "../scripts/faqAccordion";
+</script>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 12px;
+  }
+
+  .faq-item {
+    border: 1px solid rgba(15, 61, 76, 0.1);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    overflow: hidden;
+  }
+
+  .faq button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 18px;
+    padding: 18px;
+    border: 0;
+    background: transparent;
+    color: var(--color-petrol);
+    font-weight: 900;
+    text-align: left;
+  }
+
+  .faq button span:last-child {
+    color: var(--color-petrol);
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+
+  .faq-panel {
+    padding: 0 18px 18px;
+    color: var(--color-slate);
+  }
+</style>

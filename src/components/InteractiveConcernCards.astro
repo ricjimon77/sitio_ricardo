@@ -1,0 +1,114 @@
+---
+import { site } from "@data/site";
+
+const concerns = [
+  {
+    question: "¿Me siento perdido?",
+    answer:
+      "Cuando la claridad se pierde, hablar puede ayudarte a distinguir entre miedo, deseo, historia personal y posibilidades reales."
+  },
+  {
+    question: "¿Estoy en una crisis de vida?",
+    answer:
+      "Una crisis puede abrir preguntas difíciles sobre identidad, vínculos, trabajo o sentido. No hace falta atravesarla en soledad."
+  },
+  {
+    question: "¿Necesito tomar una decisión importante?",
+    answer:
+      "Un espacio terapéutico permite pensar con mayor libertad antes de decidir desde la urgencia, la culpa o la presión externa."
+  }
+];
+---
+
+<div class="concerns" data-concern-cards>
+  <p class="concerns-title">Explorá una pregunta inicial</p>
+  <div class="concern-tabs" role="tablist" aria-label="Preguntas frecuentes de orientación">
+    {
+      concerns.map((concern, index) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          aria-controls={`concern-panel-${index}`}
+          id={`concern-tab-${index}`}
+          data-concern-tab
+        >
+          {concern.question}
+        </button>
+      ))
+    }
+  </div>
+  {
+    concerns.map((concern, index) => (
+      <div
+        class="concern-panel"
+        id={`concern-panel-${index}`}
+        role="tabpanel"
+        aria-labelledby={`concern-tab-${index}`}
+        hidden={index !== 0}
+        data-concern-panel
+      >
+        <p>{concern.answer}</p>
+        <a href={site.whatsapp} target="_blank" rel="noreferrer">Conversar por WhatsApp</a>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  import "../scripts/concernCards";
+</script>
+
+<style>
+  .concerns-title {
+    margin-bottom: 14px;
+    color: var(--color-petrol);
+    font-weight: 800;
+  }
+
+  .concern-tabs {
+    display: grid;
+    gap: 8px;
+  }
+
+  .concern-tabs button {
+    min-height: 48px;
+    padding: 0.72rem 0.8rem;
+    border: 1px solid rgba(15, 61, 76, 0.14);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    color: var(--color-petrol);
+    font-weight: 800;
+    text-align: left;
+    transition:
+      background 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .concern-tabs button:hover,
+  .concern-tabs button[aria-selected="true"] {
+    border-color: rgba(15, 61, 76, 0.42);
+    background: rgba(15, 61, 76, 0.08);
+    transform: translateX(2px);
+  }
+
+  .concern-panel {
+    margin-top: 16px;
+    padding: 18px;
+    border-left: 4px solid var(--color-sand);
+    border-radius: var(--radius-sm);
+    background: var(--color-ivory);
+  }
+
+  .concern-panel p {
+    color: var(--color-slate);
+  }
+
+  .concern-panel a {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--color-petrol);
+    font-weight: 900;
+  }
+</style>

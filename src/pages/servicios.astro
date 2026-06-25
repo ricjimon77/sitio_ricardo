@@ -1,0 +1,20 @@
+---
+import Layout from "@layouts/Layout.astro";
+import SectionTitle from "@components/SectionTitle.astro";
+import ServicesGrid from "@components/ServicesGrid.astro";
+import CTASection from "@components/CTASection.astro";
+---
+
+<Layout title="Servicios | Ricardo Jiménez Monge">
+  <section class="section">
+    <div class="container">
+      <SectionTitle
+        eyebrow="Servicios"
+        title="Acompañamiento psicológico individual para decisiones, crisis y búsqueda de sentido."
+        text="La información de modalidad, precio y duración está centralizada para que pueda editarse con facilidad en la configuración del sitio."
+      />
+      <ServicesGrid />
+    </div>
+  </section>
+  <CTASection />
+</Layout>

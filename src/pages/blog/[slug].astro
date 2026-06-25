@@ -1,0 +1,73 @@
+---
+import Layout from "@layouts/Layout.astro";
+import CTASection from "@components/CTASection.astro";
+import { blogPosts } from "@data/site";
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.href.replace("/blog/", "") },
+    props: { post }
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<Layout title={`${post.title} | Ricardo Jiménez Monge`} description={post.excerpt}>
+  <article class="article">
+    <div class="container article-inner">
+      <a class="back-link" href="/blog">Volver al blog</a>
+      <p class="eyebrow">Psicología, cultura y significado</p>
+      <h1>{post.title}</h1>
+      <p class="lead">{post.excerpt}</p>
+      <div class="article-body">
+        <p>
+          Este texto funciona como una entrada inicial editable para desarrollar una lectura más amplia desde la
+          psicología, la cultura y la experiencia subjetiva.
+        </p>
+        <p>
+          La intención editorial es abrir preguntas, no cerrar respuestas rápidas. Cada tema puede trabajarse con mayor
+          profundidad en consulta, atendiendo la historia y el momento particular de cada persona.
+        </p>
+      </div>
+    </div>
+  </article>
+  <CTASection />
+</Layout>
+
+<style>
+  .article {
+    padding: 84px 0;
+    background: var(--color-white);
+  }
+
+  .article-inner {
+    max-width: 850px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: var(--color-petrol);
+    font-weight: 900;
+  }
+
+  .article h1 {
+    color: var(--color-petrol);
+    font-size: clamp(2.5rem, 8vw, 5rem);
+  }
+
+  .article .lead {
+    margin-top: 20px;
+  }
+
+  .article-body {
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(15, 61, 76, 0.12);
+  }
+
+  .article-body p + p {
+    margin-top: 18px;
+  }
+</style>
