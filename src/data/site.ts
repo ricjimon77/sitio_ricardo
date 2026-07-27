@@ -9,7 +9,7 @@ export const site = {
   instagram: "https://www.instagram.com/",
   email: "consulta@ricardojimenezmonge.com",
   location: "Costa Rica",
-  sessionPrice: "₡30.000",
+  sessionPrice: "₡31.000",
   modality: "Presencial o virtual",
   sessionDuration: "50 minutos"
 };
